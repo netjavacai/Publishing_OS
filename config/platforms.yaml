@@ -1,0 +1,188 @@
+# platforms.yaml — Publishing_OS v0.1
+# 平台配置：定义每个目标平台的发布参数与适配规则
+
+platforms:
+  zhihu:
+    name: "知乎"
+    name_en: "Zhihu"
+    category: "longform"
+    title_max_chars: 60
+    title_suggested: 40
+    body_max_chars: 20000
+    body_suggested: 3000
+    max_tags: 5
+    supports_longform: true
+    needs_summary: false
+    needs_interaction_guide: true
+    supports_images: true
+    image_max_count: 30
+    output_format: "md"
+    output_filename: "zhihu.md"
+    notes: |
+      知乎支持长文，标题建议 40 字以内。
+      支持 Markdown 排版。
+      建议添加 2-5 个话题标签。
+      文末建议添加互动引导（赞同、收藏、评论）。
+
+  toutiao:
+    name: "今日头条"
+    name_en: "Toutiao"
+    category: "longform"
+    title_max_chars: 30
+    title_suggested: 25
+    body_max_chars: 10000
+    body_suggested: 2500
+    max_tags: 5
+    supports_longform: true
+    needs_summary: true
+    needs_interaction_guide: true
+    supports_images: true
+    image_max_count: 20
+    output_format: "md"
+    output_filename: "toutiao.md"
+    notes: |
+      头条标题限制严格，建议 25 字以内。
+      首段需有吸引力（决定推荐量）。
+      支持三段式封面图（3:4 比例）。
+      文末建议引导关注。
+
+  weibo:
+    name: "微博"
+    name_en: "Weibo"
+    category: "shortform"
+    title_max_chars: 0
+    title_suggested: 0
+    body_max_chars: 2000
+    body_suggested: 500
+    max_tags: 3
+    supports_longform: false
+    needs_summary: true
+    needs_interaction_guide: true
+    supports_images: true
+    image_max_count: 18
+    output_format: "txt"
+    output_filename: "weibo.txt"
+    notes: |
+      微博无独立标题，正文即标题。
+      字数限制约 2000 字（会员可超）。
+      长文建议用头条文章功能（需手动）。
+      话题标签用 #话题# 格式。
+      支持 18 张配图。
+
+  bilibili_opus:
+    name: "B站动态"
+    name_en: "Bilibili Opus"
+    category: "shortform"
+    title_max_chars: 0
+    title_suggested: 0
+    body_max_chars: 2000
+    body_suggested: 500
+    max_tags: 5
+    supports_longform: false
+    needs_summary: true
+    needs_interaction_guide: true
+    supports_images: true
+    image_max_count: 9
+    output_format: "txt"
+    output_filename: "bilibili_opus.txt"
+    notes: |
+      B站动态无标题，正文是关键。
+      适合短文 + 配图的卡片形式。
+      支持话题标签。
+      可附带投票互动组件（需手动添加）。
+
+  autohome:
+    name: "汽车之家"
+    name_en: "Autohome"
+    category: "longform"
+    title_max_chars: 40
+    title_suggested: 30
+    body_max_chars: 15000
+    body_suggested: 3000
+    max_tags: 5
+    supports_longform: true
+    needs_summary: false
+    needs_interaction_guide: true
+    supports_images: true
+    image_max_count: 50
+    output_format: "md"
+    output_filename: "autohome.md"
+    notes: |
+      汽车垂直社区，长文测评/分析受欢迎。
+      标题可用车型关键词提升搜索曝光。
+      正文宜加入参数对比、实测数据。
+      文末引出讨论话题。
+
+  hupu:
+    name: "虎扑"
+    name_en: "Hupu"
+    category: "longform"
+    title_max_chars: 50
+    title_suggested: 30
+    body_max_chars: 15000
+    body_suggested: 2000
+    max_tags: 3
+    supports_longform: true
+    needs_summary: false
+    needs_interaction_guide: true
+    supports_images: true
+    image_max_count: 20
+    output_format: "md"
+    output_filename: "hupu.md"
+    notes: |
+      社区氛围偏直男/体育/汽车。
+      标题可稍"虎扑风"（JR 梗、直白犀利）。
+      正文不宜过于正式。
+      需要互动引导（"JRs 怎么看？"）。
+
+  reddit:
+    name: "Reddit"
+    name_en: "Reddit"
+    category: "longform"
+    title_max_chars: 300
+    title_suggested: 100
+    body_max_chars: 40000
+    body_suggested: 2000
+    max_tags: 0
+    supports_longform: true
+    needs_summary: false
+    needs_interaction_guide: true
+    supports_images: false
+    image_max_count: 0
+    output_format: "md"
+    output_filename: "reddit.md"
+    notes: |
+      Reddit 以英文为主，中文内容建议发到 r/China 等中文社区。
+      标题即帖子核心，正文为补充说明。
+      不支持直接上传图片（需外部图床链接）。
+      文末加 TL;DR 摘要。
+      用 Markdown 排版。
+
+  chooseauto:
+    name: "选车网"
+    name_en: "ChooseAuto"
+    category: "longform"
+    title_max_chars: 40
+    title_suggested: 30
+    body_max_chars: 10000
+    body_suggested: 2500
+    max_tags: 5
+    supports_longform: true
+    needs_summary: false
+    needs_interaction_guide: false
+    supports_images: true
+    image_max_count: 30
+    output_format: "md"
+    output_filename: "chooseauto.md"
+    notes: |
+      汽车垂直选车导购平台。
+      标题宜包含车型名 + 关键词。
+      正文适合对比分析、选车建议。
+
+# 全局设置
+global:
+  default_author: "高振松"
+  default_language: "zh-CN"
+  runtime_dir_template: "run_{timestamp}"
+  timestamp_format: "%Y%m%d_%H%M%S"
+  keep_runtime_days: 30

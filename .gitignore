@@ -1,0 +1,31 @@
+# Publishing_OS — 忽略规则
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+
+# 运行时输出（每次运行生成的临时文件）
+runtime/
+
+# 输出归档（发布完成的清单备份）
+output/
+
+# 输入文件（原始文章不纳入版本控制）
+input/*.docx
+input/*.md
+input/*.txt
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# macOS
+*.swp
+*.swo
